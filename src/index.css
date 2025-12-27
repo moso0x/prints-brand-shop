@@ -1,0 +1,177 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+html, body {
+  @apply font-sans;
+}
+
+  @keyframes marquee-rtl {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  .animate-marquee-rtl {
+    animation: marquee-rtl 40s linear infinite;
+  }
+  
+  .animate-marquee-rtl:hover {
+    animation-play-state: paused;
+  }
+  @keyframes textGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: textGradient 4s ease infinite;
+}
+
+
+
+
+layer base {
+  :root {
+    /* Base Backgrounds */
+    --background: 0 0% 99.6%; /* White */
+    --foreground: 0 0% 13%; /* Dark gray text */
+
+    /* Cards / Popovers */
+    --card: 225 68% 90%; /* Light blue tint */
+    --card-foreground: 0 0% 13%;
+
+    --popover: 225 68% 90%;
+    --popover-foreground: 0 0% 13%;
+
+    /* Primary (Deep Blue from Logo) */
+    --primary: 230 82% 63%; /* #597CEB */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary (Darker Blue Accent) */
+    --secondary: 228 98% 45%; /* #0433E1 */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted (light gray/blue tone) */
+    --muted: 225 40% 90%;
+    --muted-foreground: 225 10% 35%;
+
+    /* Accent (Neon Green Smile) */
+    --accent: 152 97% 36%; /* #05B45E */
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive (Orange) */
+    --destructive: 14 65% 55%; /* #D26749 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Additional colors for design consistency */
+    --info: 225 82% 63%; /* same as blue tone */
+    --success: 152 97% 36%; /* same as accent green */
+    --warning: 30 80% 55%; /* complementary orange */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 85% 55%;
+
+    --radius: 0.5rem;
+    
+    /* Effects */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1);
+    
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  };
+  /* Add this to your global.css or main stylesheet */
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee {
+  display: inline-flex;
+  animation: scroll-left 30s linear infinite;
+}
+
+.marquee.reverse {
+  animation: scroll-right 30s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+
+  .dark {
+    --background: 0 0% 13%;
+    --foreground: 0 100% 100%;
+
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 13%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
